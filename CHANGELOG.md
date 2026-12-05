@@ -2,6 +2,10 @@
 
 Plugin versions, newest first. Skill-level changes are in each skill's `CHANGELOG.md`; the session log is `ai-docs/log.md`.
 
+## 0.3.1 · 2026-12-05
+
+- Shorter always-loaded descriptions: fetchwright 901 to 608 characters, fetchwright-setup 873 to 616. Same trigger phrases and boundary clauses.
+
 ## 0.3.0 · 2026-11-17
 
 - New `yt.py` for YouTube videos: `read` gives captions, chapters and description links as markdown with a `&t=` link on every paragraph (yt-dlp route, opt-in with `--route ytdlp` or `FETCHWRIGHT_YT_ROUTE=ytdlp`, because YouTube's terms ban automated downloads); `clip` asks Gemini about a span of up to two minutes and reads the screen as well as speech. Stops with advice on a 429 or a timeout, never retries.

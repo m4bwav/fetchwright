@@ -4,6 +4,11 @@ Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with
 
 Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (IDs or "user request"), `files:` (file and section), and a sentence on what changed. Cite section headings, not line numbers.
 
+### C-20261205-1 · 2026-12-05 · 0.2.3: description cut from 901 to 608 characters
+- because: user request (token budget clean-up; the description is loaded in every session)
+- files: SKILL.md (frontmatter description, metadata.version), evergreen.json (version)
+- Same trigger phrases and boundary clause (tokenwright-catalog `tidy.py check`: no lost triggers).
+
 ### C-20261117-2 · 2026-11-17 · clip stops cleanly on a Gemini timeout
 - because: an 8-minute clip span got no answer in 600 s and yt.py printed a bare traceback (youtube-mining everscout test)
 - files: scripts/yt.py (clip); tests/test_yt.py; SKILL.md (YouTube videos)
