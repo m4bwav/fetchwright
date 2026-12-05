@@ -2,6 +2,10 @@
 
 Plugin versions, newest first. Skill-level changes are in each skill's `CHANGELOG.md`; the session log is `ai-docs/log.md`.
 
+## 0.3.2 · 2026-12-05
+
+- The size budget counts only what an agent reads. The installed-folder KB row is now "readable markdown in skills/, KB" (.md and .txt under skills/, evals and fixtures excluded; green 100, yellow 175, 65 KB today). Raw installed size, tracked repository size and the largest file under skills/, and fetchwright.py lines are info rows: printed, never yellow, red only past an accident ceiling (installed 5 MB, repository 20 MB, any file under skills/ 1 MB). No skill content changed.
+
 ## 0.3.1 · 2026-12-05
 
 - Shorter always-loaded descriptions: fetchwright 901 to 608 characters, fetchwright-setup 873 to 616. Same trigger phrases and boundary clauses.
