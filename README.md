@@ -8,7 +8,7 @@ Two skills and one standard-library Python script:
 
 - `fetchwright`: when to use the route, how to read a page or a thread, and how to read the result.
 - `fetchwright-setup`: getting a Gemini API key without pasting it anywhere, and what the free and paid tiers mean for cost, limits and privacy.
-- `skills/fetchwright/scripts/fetchwright.py`: the CLI. Python 3.10 or newer on Windows, macOS or Linux; nothing to install.
+- `skills/fetchwright/scripts/fetchwright.py`: the CLI. [Python 3.10 or newer](https://github.com/m4bwav/fetchwright/wiki/Install-Python) on Windows, macOS or Linux; nothing to install.
 
 ## Commands
 
@@ -47,6 +47,8 @@ What the terms say, as read on 2026-10-15, and what is untested:
 - fetchwright itself sends nothing anywhere except to Google's Gemini API, with your key, for the URLs you name. It keeps no logs. `--save-raw DIR` writes raw responses only when asked; they hold page text, so keep them out of repositories.
 
 ## Install
+
+New to this? Start with [Getting started](https://github.com/m4bwav/fetchwright/wiki/Getting-Started).
 
 Claude Code, from a clone:
 
