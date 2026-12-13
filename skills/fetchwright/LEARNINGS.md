@@ -52,3 +52,10 @@ Write an entry the moment a real signal happens: a user correction, the same err
 - Also: there is no `thread` subcommand; `read` picks thread mode itself.
 - Scope: skill
 - Status: active · helpful 0 · harmful 0 · last_confirmed 2026-11-21
+
+### L-007 · 2026-12-14 · `browser-site-use-chrome-not-curl`: a Cloudflare challenge or JS search means drive Chrome, not give up
+- Observation: citizenportal.ai's robots file allows ClaudeBot, but curl got Cloudflare's "Just a moment" page; the agent called the site unreadable and offered Mark a menu. Claude in Chrome read the same pages at once, and the site's search box worked only when typed into (the `?q=` URL alone shows no results).
+- Rule: when a site's robots allows Claude and a plain fetch gets a challenge page or an empty JS shell, read it through Claude in Chrome (navigate, get_page_text, type into the search box) before reporting it blocked. Never solve or bypass a CAPTCHA; a challenge that clears by itself in a real browser is not one.
+- Rule: a held host's API or RSS feed is the same host; a sister or mirror site run by someone else is not, and gets its own robots check.
+- Scope: skill
+- Status: active · helpful 0 · harmful 0 · last_confirmed 2026-12-14
