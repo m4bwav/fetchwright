@@ -44,6 +44,13 @@ Testing:
 
 ## Findings
 
+### R-20261218-1 · 2026-12-18 · Quiet check: no URL context change; model reroutes do not touch fetchwright's pair
+- Summary: The Gemini changelog (now at aistudio.google.com/docs/changelog; ai.google.dev/gemini-api/docs/changelog 301s there) has no URL context entry from 2026-11-01 to 2026-12-18. On 2026-12-01 gemini-2.5-flash reroutes to gemini-3.5-flash-lite and gemini-2.5-pro to gemini-3.8-flash; fetchwright already calls 3.8-flash then 3.5-flash-lite, so nothing changes. Dec 4: Gemini 4 implicit cache prefixes may sit on encrypted SSD up to 12 h (ZDR projects excluded); relevant only if fetchwright moves to Gemini 4. Tooling, practice, testing: nothing new.
+- Track: subject (others quiet)
+- Sources: https://aistudio.google.com/docs/changelog
+- Magnitude: 0.1
+- Applied: none (note)
+
 ### R-20261030-1 · 2026-10-30 · Quiet check: nothing on URL context; GenerateContent now stores by default on paid tier
 
 - Summary: Gemini API changelog since 2026-10-15: GenerateContent on new paid-tier projects stores requests by default like Interactions (2026-10-26; fetchwright already sends store false on Interactions, so no change); a beta gemini-api CLI for the Interactions API (2026-10-27), an option for a shell route but not a replacement for the read prompt and status checks; Computer Use GA (2026-10-30). Nothing on url_context, flash-lite models, limits or the free tier. Forum: one open thread on tables and images lost through the API. Tooling: MCP registry search url-context returns 0. Testing: smoke not re-run (no code change).
