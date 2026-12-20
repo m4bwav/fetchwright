@@ -6,6 +6,13 @@ Write an entry the moment a real signal happens: a user correction, the same err
 
 ## Active
 
+### L-008 · 2026-12-20 · `ufdc-direct-pdf-path`: UF Digital Collections pages are script-built; fetch the file store
+- Trigger: 2026-12-20, ufdc.ufl.edu record pages and its search returned no links to a plain fetch (the front end builds them in script), so a 2011 dissertation's PDF seemed unreachable.
+- Hypothesis: the files sit in a static store whose path is the record id split into pairs.
+- Rule: for record UFE0043334 volume 00001 the folder is https://ufdcimages.uflib.ufl.edu/UF/E0/04/33/34/00001/ and UF theses are named SURNAME_INITIAL.pdf (here ROGERS_L.pdf); guess that, check the response is application/pdf starting %PDF, and read the title page before calling it the right file. Use a web search on the title to find the record id.
+- Scope: global
+- Status: active · helpful 1 · harmful 0 · last_confirmed 2026-12-20
+
 ### L-001 · 2026-10-15 · `recitation-block-on-verbatim-pages`: ask pages for a digest, not a copy
 - Trigger: live run, 2026-10-15: "copy every paragraph word for word" of a Wikipedia article drew HTTP 400 "Request blocked due to copyright/recitation content"; the softer first wording returned only the opening paragraphs.
 - Hypothesis: Gemini's recitation filter stops long verbatim output of indexed text; short comments pass.
