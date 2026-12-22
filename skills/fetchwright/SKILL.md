@@ -19,9 +19,9 @@ Read [evergreen.json](evergreen.json). If `contradiction` is set or today is on 
 
 Use the agent's own fetch tool (WebFetch, curl, a feed) first. It is free and sends nothing to a third party.
 
-The page came back but the fact is not in its text, or it is an empty JavaScript shell? Read the JSON in its HTML before a browser or Gemini (one plain GET, no key): `python "<this folder>/scripts/pagedata.py" URL --find "gtin sand variant"` prints the best-matching entries, and without `--find` a list of the data blocks. It can hold values the page never shows, stale ones included: say the value came from the page's data. A plan or feature table read as text loses its ✓ and ✕ icons: check it on a screenshot. What each route sees: [references/route.md](references/route.md#what-a-text-fetch-drops).
+The page came back but the fact is not in its text, or it is an empty JavaScript shell? Read the JSON in its HTML before a browser or Gemini (one plain GET, no key): `python "<this folder>/scripts/pagedata.py" URL --find "gtin sand variant"` prints the best-matching entries, and without `--find` a list of the data blocks. It can hold values the page never shows, stale ones included: say the value came from the page's data. A plan or feature table read as text loses its tick and cross icons: check it on a screenshot. What each route sees: [references/route.md](references/route.md#what-a-text-fetch-drops).
 
-Reach for Gemini when that was refused (403, a block or login wall on a public page, an empty JavaScript shell with no data in it), or for a Reddit thread, which refuses plain clients.
+Reach for Gemini when the ordinary fetch was refused (403, a block or login wall on a public page, an empty JavaScript shell with no data in it), or for a Reddit thread, which refuses plain clients.
 
 Never use fetchwright for a page behind a login, a paywall, a private network or localhost or Google Workspace files: URL context cannot read them. A YouTube video is not a page: use `scripts/yt.py` (below). Discord channels are behind a login too: read them through the user's own invited bot with everscout's `scripts/es_discord.py` (everscout `kb/discord.md`), never through fetchwright or a user token. It reads one URL at a time and never searches; find URLs some other way.
 

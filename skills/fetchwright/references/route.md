@@ -38,7 +38,7 @@ Six Reddit threads were compared with two independent copies (an archive and Red
 
 ## What a text fetch drops
 
-A converter from HTML to text fails silently: the words arrive, the fact does not. On MDBench v2 (1,000 pages, December 2026, [github.com/expandai/mdbench](https://github.com/expandai/mdbench); its maker sells one of the tools tested) text fetch APIs answered 3 to 6 % of questions whose answer sits only in the page's JSON (use `pagedata.py`), Firecrawl 17 % of those that hang on an unlabelled icon such as ✓ or ✕, and all of them under 6 % where a chart or table is an image (use a screenshot for both).
+A converter from HTML to text fails silently: the words arrive, the fact does not. On MDBench v2 (1,000 pages, December 2026, [github.com/expandai/mdbench](https://github.com/expandai/mdbench); its maker sells one of the tools tested), text fetch APIs answered 3 to 6 % of the questions whose answer sits only in the page's JSON: use `pagedata.py`. Firecrawl answered 17 % of those that hang on an unlabelled tick or cross icon. Where the chart or table is an image, every fetch API stayed under 6 %. Use a screenshot for both.
 
 How far to trust `pagedata.py`, from 192 of that benchmark's public pages, one plain GET each on 2026-12-22 (answer present in at most 6,000 characters, the question itself as `--find`):
 
