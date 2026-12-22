@@ -17,13 +17,12 @@ python skills/fetchwright/scripts/fetchwright.py check
 python skills/fetchwright/scripts/fetchwright.py read https://www.reddit.com/r/<sub>/comments/<id>/
 python skills/fetchwright/scripts/fetchwright.py read URL --json --out thread.json
 python skills/fetchwright/scripts/fetchwright.py read URL --max-comments 30
-python skills/fetchwright/scripts/pagedata.py URL --find "gtin sand variant"
 ```
 
 - `check`: is a key set, and where it was found (never the key itself), then one tiny request per model to show which answer. `--no-call` sends nothing.
 - `read`: a Reddit or Hacker News thread comes back as its title, post and comments, copied word for word, with the poster's replies marked `[OP]`. Any other page comes back as a faithful section-by-section account (`style: digest`), because Gemini blocks long word-for-word copies as recitation. `--verbatim` asks for the exact text and falls back to a digest when blocked; `--thread` and `--page` override the guess. Output stops at 25,000 characters unless `--out` is given.
 - Models: `gemini-3.8-flash` first, then `gemini-3.5-flash-lite` when the first is overloaded (5xx or a dropped connection) or gone (404). `--models` or `FETCHWRIGHT_MODELS` sets the list.
-- `pagedata.py`: no key and no Gemini. One plain GET reads the JSON a page carries in its HTML (product data, app state) that text fetchers drop, such as a barcode, a variant's SKU or a price's end date. `--find` prints the entries that match best; without it, the list of data blocks. Values whose name looks like a credential's (token, password, cookie, API key) are withheld; it cannot recognise a secret under an ordinary name.
+- `pagedata.py`: no key and no Gemini. One plain GET reads the JSON a page carries in its HTML (product data, app state) that text fetchers drop, such as a barcode, a variant's SKU or a price's end date. `python skills/fetchwright/scripts/pagedata.py URL --find "gtin sand variant"` prints the entries that match best; without `--find`, the list of data blocks. Likely credentials (token, password, cookie, API key) are withheld by name, as a best effort: a secret under an ordinary name is not recognised.
 - Exit codes: 0 all read, 1 a page not read, 2 bad arguments, 3 rate limited (the run stops), 4 no key, a refused key or an empty prepaid balance, 5 every model unavailable.
 
 ## What the CLI enforces

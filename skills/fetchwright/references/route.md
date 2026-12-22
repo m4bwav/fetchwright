@@ -38,13 +38,11 @@ Six Reddit threads were compared with two independent copies (an archive and Red
 
 ## What a text fetch drops
 
-A converter from HTML to text fails silently: the words arrive, the fact does not. On MDBench v2 (1,000 pages, December 2026, [github.com/expandai/mdbench](https://github.com/expandai/mdbench); its maker sells one of the tools tested), text fetch APIs answered 3 to 6 % of the questions whose answer sits only in the page's JSON: use `pagedata.py`. Firecrawl answered 17 % of those that hang on an unlabelled tick or cross icon. Where the chart or table is an image, every fetch API stayed under 6 %. Use a screenshot for both.
-
-How far to trust `pagedata.py`, on that benchmark's public pages, one plain GET each on 2026-12-22 (the question itself as `--find`, answer within 6,000 characters):
+A converter from HTML to text fails silently: the words arrive, the fact does not. On MDBench v2 (1,000 pages, December 2026, [github.com/expandai/mdbench](https://github.com/expandai/mdbench); its maker sells one of the tools tested), text fetch APIs answered 3 to 6 % of the questions whose answer sits only in the page's JSON: use `pagedata.py`. Firecrawl answered 17 % of those that hang on an unlabelled tick or cross icon. Where the chart or table is an image, every fetch API stayed under 6 %. Use a screenshot for both. How far to trust `pagedata.py`, on that benchmark's public pages with the question itself as `--find`, one plain GET each on 2026-12-22:
 
 - Trustworthy: finding a fact in the first HTML response. Hidden-JSON pages: page text 1 of 12, pagedata 5 of 12; an independent check on fresh pages got 2, then 15 of 37. Nearly all the misses had no answer in the HTML at all.
-- Hint only: that the value is current (sites leave old dates and prices there), and that nothing secret is shown. Values are withheld by name (token, password, cookie, API key); a secret under an ordinary name, or in a list beside its name, is printed.
-- Cannot judge: pages that load their data later (charts 0 of 17), icons, images, `window.X = {...}` state. No match is not proof the page lacks the fact.
+- Hint only: that the value is current (sites leave old dates and prices there), and that nothing secret is shown. Withholding credentials is by name and best effort: a secret under an ordinary name, as a plain number, or in a list beside its name is printed.
+- Cannot judge: pages that load their data later (charts 0 of 17), icons, images, `window.X = {...}` state (reading it would have found one more answer, on an icon page). No match is not proof the page lacks the fact.
 
 ## The terms, as of 2026-10-15
 
