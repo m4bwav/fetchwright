@@ -40,11 +40,11 @@ Six Reddit threads were compared with two independent copies (an archive and Red
 
 A converter from HTML to text fails silently: the words arrive, the fact does not. On MDBench v2 (1,000 pages, December 2026, [github.com/expandai/mdbench](https://github.com/expandai/mdbench); its maker sells one of the tools tested), text fetch APIs answered 3 to 6 % of the questions whose answer sits only in the page's JSON: use `pagedata.py`. Firecrawl answered 17 % of those that hang on an unlabelled tick or cross icon. Where the chart or table is an image, every fetch API stayed under 6 %. Use a screenshot for both.
 
-How far to trust `pagedata.py`, from 192 of that benchmark's public pages, one plain GET each on 2026-12-22 (answer present in at most 6,000 characters, the question itself as `--find`):
+How far to trust `pagedata.py`, on that benchmark's public pages, one plain GET each on 2026-12-22 (the question itself as `--find`, answer within 6,000 characters):
 
-- Trustworthy: finding a fact in the first HTML response. Hidden-JSON pages, tuning half: page text 3 of 18, pagedata 13 of 18. Held-out half: 1 of 12, then 5 of 12. All but one of the misses had no answer in the HTML at all.
-- Hint only: that the value is current. Sites leave old dates and prices in this data.
-- Cannot judge: pages that load their data later (charts 0 of 17), icons, images. No match is not proof the page lacks the fact.
+- Trustworthy: finding a fact in the first HTML response. Hidden-JSON pages: page text 1 of 12, pagedata 5 of 12; an independent check on fresh pages got 2, then 15 of 37. Nearly all the misses had no answer in the HTML at all.
+- Hint only: that the value is current (sites leave old dates and prices there), and that nothing secret is shown. Values are withheld by name (token, password, cookie, API key); a secret under an ordinary name, or in a list beside its name, is printed.
+- Cannot judge: pages that load their data later (charts 0 of 17), icons, images, `window.X = {...}` state. No match is not proof the page lacks the fact.
 
 ## The terms, as of 2026-10-15
 
