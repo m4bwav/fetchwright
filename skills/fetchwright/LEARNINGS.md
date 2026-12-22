@@ -7,9 +7,10 @@ Write an entry the moment a real signal happens: a user correction, the same err
 ## Active
 
 ### L-008 · 2026-12-20 · `ufdc-direct-pdf-path`: UF Digital Collections pages are script-built; fetch the file store
-- Trigger: 2026-12-20, ufdc.ufl.edu record pages and its search returned no links to a plain fetch (the front end builds them in script), so a 2011 dissertation's PDF seemed unreachable.
+- Trigger: 2026-12-20: record pages and the search of ufdc.ufl.edu returned no links to a plain fetch (the front end builds them in script), so the PDF of a dissertation seemed unreachable.
 - Hypothesis: the files sit in a static store whose path is the record id split into pairs.
-- Rule: for record UFE0043334 volume 00001 the folder is https://ufdcimages.uflib.ufl.edu/UF/E0/04/33/34/00001/ and UF theses are named SURNAME_INITIAL.pdf (here ROGERS_L.pdf); guess that, check the response is application/pdf starting %PDF, and read the title page before calling it the right file. Use a web search on the title to find the record id.
+- Rule: for record UFE0012345 volume 00001 the folder is https://ufdcimages.uflib.ufl.edu/UF/E0/01/23/45/00001/, and UF theses are named SURNAME_INITIAL.pdf. Guess that, check that the response is application/pdf and starts with %PDF, and read the title page before calling it the right file. A web search on the title finds the record id.
+- Evidence: the dissertation opened from that path, 2026-12-20
 - Scope: global
 - Status: active · helpful 1 · harmful 0 · last_confirmed 2026-12-20
 
@@ -55,14 +56,17 @@ Write an entry the moment a real signal happens: a user correction, the same err
 
 ### L-006 · 2026-11-21 · `old-reddit-retrieval-error`: old.reddit.com failed where www.reddit.com read
 - Trigger: `read` on an old.reddit.com thread (r/aivideomaking 1y1zcbh) returned "retrieval: error ... NOT READ"; the same path on www.reddit.com read at once with all comments.
+- Hypothesis: the service behind `read` handles the www form only and treats old.reddit.com as another site.
 - Rule: give Gemini the www.reddit.com form of a Reddit URL (rewrite old./np./m. hosts) before calling a thread unreadable; worth doing inside fetchwright.py.
+- Evidence: r/aivideomaking 1y1zcbh, 2026-11-21: an error on old., all comments on www.
 - Also: there is no `thread` subcommand; `read` picks thread mode itself.
 - Scope: skill
 - Status: active · helpful 0 · harmful 0 · last_confirmed 2026-11-21
 
 ### L-007 · 2026-12-14 · `browser-site-use-chrome-not-curl`: a Cloudflare challenge or JS search means drive Chrome, not give up
-- Observation: citizenportal.ai's robots file allows ClaudeBot, but curl got Cloudflare's "Just a moment" page; the agent called the site unreadable and offered Mark a menu. Claude in Chrome read the same pages at once, and the site's search box worked only when typed into (the `?q=` URL alone shows no results).
-- Rule: when a site's robots allows Claude and a plain fetch gets a challenge page or an empty JS shell, read it through Claude in Chrome (navigate, get_page_text, type into the search box) before reporting it blocked. Never solve or bypass a CAPTCHA; a challenge that clears by itself in a real browser is not one.
-- Rule: a held host's API or RSS feed is the same host; a sister or mirror site run by someone else is not, and gets its own robots check.
+- Trigger: the robots file of citizenportal.ai allows ClaudeBot, but curl got Cloudflare's "Just a moment" page. The agent called the site unreadable and asked how to go on. Claude in Chrome read the same pages at once, and the site's search worked only when typed into its box (the `?q=` address alone shows no results).
+- Hypothesis: the challenge asks for a real browser, not for permission, and a page that a script builds is empty without one.
+- Rule: when a site's robots file allows Claude and a plain fetch gets a challenge page or an empty shell, read it through Claude in Chrome (navigate, get_page_text, type into the search box) before reporting it blocked. Never solve or bypass a CAPTCHA; a challenge that clears by itself in a real browser is not one. The API or RSS feed of a host that is on hold is the same host; a sister or mirror site run by someone else is not, and gets its own robots check.
+- Evidence: the same pages by curl and in Chrome, 2026-12-14
 - Scope: skill
 - Status: active · helpful 0 · harmful 0 · last_confirmed 2026-12-14
