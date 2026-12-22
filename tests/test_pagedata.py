@@ -50,7 +50,7 @@ class Reading(unittest.TestCase):
     def test_wrappers_and_encodings(self):
         body = '{"gtin":"777"}'
         pages = [ld(w) for w in (f"\ufeff{body}", f"//<![CDATA[\n{body}\n//]]>", f"/*<![CDATA[*/{body}/*]]>*/", f"<!--{body}-->")]
-        pages.append(ld(body).replace("<script", "<script data-x='a>b'"))
+        pages.append("<!-->" + ld(body).replace("<script", "<script data-x='a>b'"))
         for page in (*pages, body, ld(body).encode("utf-16"), gzip.compress(ld(body).encode())):
             self.assertIn("gtin: 777", run(page, "--find", "gtin")[1], page)
         self.assertEqual(run(f"<!-- {SHOP} -->", "--find", "tent")[0], 1)
@@ -107,7 +107,7 @@ class Hostile(unittest.TestCase):
     def test_hostile_pages_finish(self):
         pushes, deep = '<script>__next_f.push([1,"', '{"a":' * 100_000
         for page in ("<script>" + pushes[8:] * 400_000 + "</script>", '<a b="' * 400_000, "<!--" * 400_000, "<script " * 400_000,
-                     "<script>" * 400_000, ld(deep), ld({"k" * 1_000_000: [{"gtin": 1}] * 20_000}),
+                     "<script>" * 400_000, ld(deep), ld({"token" + "1" * 60 + "x": "a"}), ld({"k" * 1_000_000: [{"gtin": 1}] * 20_000}),
                      ld({"name": "a" * 6_000_000} | dict.fromkeys(map("".join, itertools.product(*zip("content", "CONTENT"))), "b"))):
             start = time.time()
             run(page, "--find", "gtin")

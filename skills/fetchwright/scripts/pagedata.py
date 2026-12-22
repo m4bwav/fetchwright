@@ -37,7 +37,7 @@ STOP = frozenset("a an and are as at by does for from how in is it its of on or 
 _SECRET = (r"(?:token|nonce|[cx]srf|secret|(?:api|private)[-_ ]?key|access[-_ ]?key(?:id)?|session[-_ ]?id|passwo?r?d|passphrase|pwd"
            r"|bearer|jwt|authorization|cookie|credential|signature)")
 # The word must end the name (accessToken, not tokenPrice), but for a few endings that still mean the credential.
-SECRET = re.compile(_SECRET + r"s?(?:value|hash|data|key|string|\d+)*$")
+SECRET = re.compile(_SECRET + r"s?(?:value|hash|data|key|string|\d)*$")
 SECRET_TEXT = re.compile(rf"{_SECRET}[\w-]{{0,40}}(?:\s*=|\\*[\"']\s*:|\s*:\s*\\*[\"'\[{{])|^bearer |\bbearer \S{{20}}", re.I)
 
 
@@ -101,7 +101,7 @@ def _scripts(page):
     """(type, id, text) of every script element. A plain scan: html.parser takes minutes on some hostile pages."""
     at = 0
     while (start := SCRIPT.search(page, at)) and (
-            stop := (COMMENT_END if start[1] is None else SCRIPT_END).search(page, start.end())):
+            stop := (COMMENT_END if start[1] is None else SCRIPT_END).search(page, start.end() - 2)):  # <!--> is a whole comment
         if start[1] is not None:
             attrs = dict(re.findall(r"(?:^|\s)(type|id)\s*=\s*[\"']?([^\"'\s]+)", html.unescape(start[1])))
             yield attrs.get("type", "").lower(), attrs.get("id", ""), page[start.end():stop.start()]
