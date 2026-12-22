@@ -8,6 +8,11 @@ Entry shape: `### T-YYYYMMDD-n · date · harness · env · passed/total`, then 
 
 ## Runs
 
+### T-20261222-1 · 2026-12-22 · unittest and public benchmark pages · 13/13
+- MDBench v2 public pages, one GET each, split in two by a hash of the domain, held-out half run once. Hidden-JSON answers in the page's text, then in `pagedata.py PAGE --find "<the question>"`: 3 then 13 of 18 (tuning), 1 then 5 of 12 (held-out). Other kinds gained little: 2 more icon pages of 18 and 1 more JavaScript page of 15 held-out.
+- The changed description has not been run through the trigger cases: they need a fresh session with the plugin installed.
+- led to: C-20261222-1
+
 ### T-20261015-1 · 2026-10-15 · unittest and a live run · Windows 11, Python 3.14 · 38/38
 - `python tests/test_fetchwright.py`: 37 offline tests on synthetic responses in the shape the API returned that day (fallback, stops, Google Search refusal, key never printed, retrieval check, placeholder and handle drops, digest retry, output limits).
 - `python tests/smoke_live.py`: one live read of a Wikipedia article, passed.

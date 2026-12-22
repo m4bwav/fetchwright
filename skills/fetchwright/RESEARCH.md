@@ -44,6 +44,13 @@ Testing:
 
 ## Findings
 
+### R-20261222-1 · 2026-12-22 · Facts in a page's embedded JSON are lost by text fetchers and free to read
+- Track: tooling, practice
+- Sources: https://github.com/ishandutta2007/Awesome-Website-To-API (the list that led here), https://github.com/expandai/mdbench, https://expand.ai/docs/fetch/x-ray, https://github.com/adbar/trafilatura (its fallback reads JSON-LD text and Discourse's preloaded posts)
+- MDBench v2 (vendor-made, data and evaluator public): on 148 pages whose answer sits only in JSON, text fetch APIs got 3 to 6 %, a screenshot reader 2 %, the vendor's own tool that adds the JSON 73 %. Stronger readers did not make up for lost facts (41 to 42 % on the same Firecrawl text, 100 pages of all kinds but images).
+- Own check on its public pages: references/route.md, What a text fetch drops; T-20261222-1.
+- Magnitude: 0.5 · applied: C-20261222-1
+
 ### R-20261218-1 · 2026-12-18 · Quiet check: no URL context change; model reroutes do not touch fetchwright's pair
 - Summary: The Gemini changelog (now at aistudio.google.com/docs/changelog; ai.google.dev/gemini-api/docs/changelog 301s there) has no URL context entry from 2026-11-01 to 2026-12-18. On 2026-12-01 gemini-2.5-flash reroutes to gemini-3.5-flash-lite and gemini-2.5-pro to gemini-3.8-flash; fetchwright already calls 3.8-flash then 3.5-flash-lite, so nothing changes. Dec 4: Gemini 4 implicit cache prefixes may sit on encrypted SSD up to 12 h (ZDR projects excluded); relevant only if fetchwright moves to Gemini 4. Tooling, practice, testing: nothing new.
 - Track: subject (others quiet)
