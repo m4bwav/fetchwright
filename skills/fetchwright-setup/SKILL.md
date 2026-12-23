@@ -2,7 +2,7 @@
 name: fetchwright-setup
 description: "Set up the Gemini API key fetchwright needs: create it in AI Studio, store it as GEMINI_API_KEY without pasting it into chat or a repo, check it with fetchwright check. Explains free and paid tiers, 429 rate limits, cost per read, free-tier privacy, and the 18+ and EEA/UK rules. Use on 'set up fetchwright', 'get a gemini api key', 'fetchwright says no key', 'is the gemini free tier private', 'why does gemini give me 429', 'what does fetchwright cost', 'should I pay for gemini', when fetchwright check exits 4, or 'refresh fetchwright-setup'. Not for other Google APIs, Vertex AI, or reading pages (fetchwright)."
 metadata:
-  version: "0.4.0"
+  version: "0.4.1"
 ---
 
 # fetchwright-setup

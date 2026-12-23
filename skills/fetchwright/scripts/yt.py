@@ -163,17 +163,22 @@ def clip(url, span, question):
 
 
 def main():
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    sub = ap.add_subparsers(dest="cmd", required=True)
-    r = sub.add_parser("read")
-    r.add_argument("url")
-    r.add_argument("--lang", default="en")
-    r.add_argument("--json", action="store_true")
-    r.add_argument("--route", default=os.environ.get("FETCHWRIGHT_YT_ROUTE"))
-    c = sub.add_parser("clip")
-    c.add_argument("url")
+    ap = argparse.ArgumentParser(prog="yt.py", description=__doc__.split("\n")[0])
+    sub = ap.add_subparsers(dest="cmd", required=True, metavar="COMMAND")
+    video = "a watch, short, live or youtu.be link, or the 11-character id"
+    t = "print the title, the description's links, the chapters and a transcript with a time link on every paragraph"
+    r = sub.add_parser("read", help=t, description=t + ".")
+    r.add_argument("url", help=video)
+    r.add_argument("--lang", default="en", help="caption language (default en)")
+    r.add_argument("--json", action="store_true", help="print the same as JSON")
+    r.add_argument("--route", default=os.environ.get("FETCHWRIGHT_YT_ROUTE"),
+                   help="ytdlp: captions through yt-dlp. You opt in to it, here or with FETCHWRIGHT_YT_ROUTE=ytdlp, "
+                        "because YouTube's terms do not allow automated downloads")
+    t = "ask Gemini about a span of up to two minutes; it reads the screen as well as the speech"
+    c = sub.add_parser("clip", help=t, description=t + ". Needs GEMINI_API_KEY.")
+    c.add_argument("url", help=video)
     c.add_argument("span", help="START-END, e.g. 3:10-5:00")
-    c.add_argument("question")
+    c.add_argument("question", help="what to look for, in quotes")
     a = ap.parse_args()
     if a.cmd == "clip":
         return clip(a.url, a.span, a.question)

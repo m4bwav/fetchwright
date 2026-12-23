@@ -2,7 +2,7 @@
 name: fetchwright
 description: "Read a public page the agent's own fetch tools cannot reach (Reddit threads, 403s, block pages, JavaScript walls) through Gemini's URL context tool: a stdlib CLI returns the title and text, a thread's post and comments, or a YouTube transcript with timestamp links ('turn this tutorial into steps'). Needs GEMINI_API_KEY (fetchwright-setup). Also reads the JSON hidden in a page's HTML (barcode, SKU, price end date, an 'empty' app page). Use when WebFetch or curl was refused on a public page or its text lacks the fact, or on 'read this reddit thread', 'get the comments from this thread', 'fetch this through gemini', 'refresh fetchwright'. Not for login or paywalled pages, Google Docs, private or localhost URLs, or web search."
 metadata:
-  version: "0.4.0"
+  version: "0.4.1"
 ---
 
 # fetchwright
