@@ -18,7 +18,7 @@ Pages: Home, Getting-Started, Commands, How-Pages-Are-Read, Terms-and-Privacy, R
 
 ## Where the pages are
 
-`D:\m4bwa\Claude\Projects\Ai\fetchwright.wiki` (a sibling of this clone, outside this repository), branch `master`, remote `origin` = `https://github.com/m4bwav/fetchwright.wiki.git`. Plain markdown links between pages (`[Recipes](Recipes)`), no wikilinks, LF line endings.
+`..\fetchwright.wiki` (a sibling of this clone, outside this repository), branch `master`, remote `origin` = `https://github.com/m4bwav/fetchwright.wiki.git`. Plain markdown links between pages (`[Recipes](Recipes)`), no wikilinks, LF line endings.
 
 ## How it was published
 

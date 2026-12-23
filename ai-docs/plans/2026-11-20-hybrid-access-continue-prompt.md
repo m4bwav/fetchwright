@@ -2,9 +2,9 @@
 
 Goal: when a public page shuts out automated readers (Reddit listings, bot checks, login walls), the work keeps going inside the site's terms. The agent asks Mark to look at the page in his own browser and save it or take a screenshot. A watcher picks up the file from his Downloads or Screenshots folder as it lands (no renaming needed), matches it to the open request and extracts the content. The agent opens and saves pages itself only where the site's terms allow automated access. Fetchwright gets this first, then the plugins that read the web.
 
-Trigger case (2026-11-20): the technique-harvest top-20 run on r/aivideomaking. The month's top-posts feed returned 404 "Not Found" 12 times in 18 minutes. Fetchwright got a bot check on www.reddit.com and a login wall on old.reddit. The thread pages themselves were readable. Details: `D:/m4bwa/Claude/Projects/Ai/technique-harvest/ai-docs/log.md` (2026-11-20 lines).
+Trigger case (2026-11-20): the technique-harvest top-20 run on r/aivideomaking. The month's top-posts feed returned 404 "Not Found" 12 times in 18 minutes. Fetchwright got a bot check on www.reddit.com and a login wall on old.reddit. The thread pages themselves were readable. Details: `../technique-harvest/ai-docs/log.md` (2026-11-20 lines).
 
-Work in a worktree off `origin/main` of `D:/m4bwa/Claude/Projects/Ai/fetchwright`, one per session (Mark's global CLAUDE.md, "One worktree per session"). This file may sit uncommitted in the shared clone. Copy it into the first branch and commit it there.
+Work in a worktree off `origin/main` of the repository root, one per session (the owner's global CLAUDE.md, "One worktree per session"). This file may sit uncommitted in the shared clone. Copy it into the first branch and commit it there.
 
 ## 1. Load state
 - Read `ai-docs/HANDOFF.md` in fetchwright, plus the end of `ai-docs/log.md`, `AGENTS.md`, `skills/fetchwright/SKILL.md` and `skills/fetchwright/scripts/fetchwright.py`. If HANDOFF.md has no "Hybrid access" section yet, this is the first session: add one.
@@ -15,7 +15,7 @@ Work in a worktree off `origin/main` of `D:/m4bwa/Claude/Projects/Ai/fetchwright
 - **Stay inside the terms; never evade.** "Not getting banned" means keeping within the site's terms and rate limits. It never means hiding from them. Never rotate IPs, user agents or accounts to dodge a limit. Never solve or bypass a CAPTCHA or bot check. Never log in with automation, and never script Mark's logged-in session on a site whose terms forbid automated access. Stop on a 403 or a repeated 404, and back off on a 429.
 - **A person looking at a page is not scraping.** Mark viewing a page and saving it or taking a screenshot for his own research is normal use. The agent then reads a local file. That is the fallback for sites whose terms forbid automated access.
 - **The agent fetches only where a site allows it.** Keep a sourced, dated per-site policy table (step 3). Each row says what is allowed: official API or feed, plain fetch, Gemini URL context, the agent driving Chrome, or human capture only. When the terms are unclear, use human capture.
-- Fetchwright is public: no personal paths, names or folders in the repo. Inbox folders come from a config file or environment variables. Mark's values (`D:/m4bwa/Downloads`, `D:/m4bwa/OneDrive/Pictures/Screenshots`) go only in his local config.
+- Fetchwright is public: no personal paths, names or folders in the repo. Inbox folders come from a config file or environment variables. The owner's own folders go only in the local config.
 - Never delete or rename Mark's files where they landed. Copy a processed file into an archive folder with a JSON sidecar and leave the original. Moving it is allowed only if the config says so.
 
 ## 3. Order of work
@@ -49,5 +49,5 @@ After each step: update HANDOFF.md and add one dated line to fetchwright's `ai-d
 
 ## 5. Hand over
 When the work is shipped and the live test passes, set `Hybrid access: finished` in HANDOFF.md. If context runs low first, stop there. Either way, run the evergreen-wrapup skill (if installed), then update HANDOFF.md (step reached, open PRs, askwright set, worktrees left). Only then print, with a link to this file on the line above:
-`Execute D:/m4bwa/Claude/Projects/Ai/fetchwright/ai-docs/plans/2026-11-20-hybrid-access-continue-prompt.md`
+`Execute ai-docs/plans/2026-11-20-hybrid-access-continue-prompt.md`
 State goes in HANDOFF.md, never in this file.
