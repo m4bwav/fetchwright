@@ -4,6 +4,10 @@ Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with
 
 Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (IDs or "user request"), `files:` (file and section), and a sentence on what changed. Cite section headings, not line numbers.
 
+### C-20261223-1 · 2026-12-23 · The scripts say the plugin's version; `yt.py` explains its commands (0.4.1)
+- because: `fetchwright.py --version` still printed 0.2.3 in release 0.4.0, and `yt.py --help` named its two commands without a word about them.
+- files: scripts/fetchwright.py (VERSION), scripts/yt.py (main), tests/test_versions.py (new), .github/workflows/tests.yml (runs every test file; two were left out), version fields
+
 ### C-20261222-1 · 2026-12-22 · `pagedata.py`: read the JSON in a page's HTML before Gemini (0.4.0)
 - because: R-20261222-1, T-20261222-1
 - files: scripts/pagedata.py (new); SKILL.md (description, Step 1); references/route.md (What a text fetch drops); tests/test_pagedata.py (new); version fields

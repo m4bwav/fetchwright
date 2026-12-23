@@ -73,7 +73,7 @@ The wiki's [Works with](https://github.com/m4bwav/fetchwright/wiki/Works-with) p
 
 ## Tests
 
-- `python tests/test_fetchwright.py`: 37 offline tests on responses built in the shape the API returns, with invented text. No network and no key.
+- `python -m unittest discover -s tests`: the offline tests, on invented pages and on responses built in the shape the API returns. No network and no key.
 - `python tests/smoke_live.py`: one live read of a Wikipedia article. It skips when no key is set, which is how it runs in CI.
 - `python scripts/budget.py`: the size budget below.
 - The trigger and decoy cases in `evals/` run with `claude plugin eval`. Results go in each skill's TESTS.md.

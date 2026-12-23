@@ -20,7 +20,7 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - name: offline tests
-        run: python tests/test_fetchwright.py && python tests/test_pagedata.py
+        run: python -m unittest discover -s tests
       - name: live smoke test (skips without a key)
         run: python tests/smoke_live.py
       - name: the CLI answers from a clean checkout

@@ -2,6 +2,11 @@
 
 Plugin versions, newest first. Skill-level changes are in each skill's `CHANGELOG.md`; the session log is `ai-docs/log.md`.
 
+## 0.4.1 · 2026-12-23
+
+- `fetchwright.py --version`, its JSON record and its User-Agent say the plugin's version again. They had stayed at 0.2.3 since 2026-12-05. A test now compares all seven places that carry the version.
+- `yt.py --help` says what `read` and `clip` do and what each option takes. The four options of `fetchwright.py` that had no text have one.
+
 ## 0.4.0 · 2026-12-23
 
 - New `pagedata.py`: reads the JSON a page carries in its HTML (JSON-LD, other JSON scripts, the Next.js stream) with one plain GET and no key. Text fetchers drop this data, so a barcode, a variant's SKU or a price's end date looks missing. `--find "gtin sand variant"` prints the entries that match best. Likely credentials are withheld by name, as a best effort. The skill tries it before Gemini when a fact is missing from the fetched text.

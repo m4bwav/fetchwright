@@ -84,7 +84,8 @@ class Route(unittest.TestCase):
 class RateLimit(unittest.TestCase):
     def test_429_stops_with_advice(self):
         done = unittest.mock.Mock(returncode=1, stderr="ERROR: Unable to download video subtitles: HTTP Error 429: Too Many Requests")
-        with unittest.mock.patch.object(yt.subprocess, "run", return_value=done) as run:
+        with unittest.mock.patch.object(yt.subprocess, "run", return_value=done) as run, \
+                unittest.mock.patch.object(yt, "ytdlp_cmd", return_value=["yt-dlp"]):  # it is not installed everywhere
             with self.assertRaises(SystemExit) as cm:
                 yt.fetch(VID, "en")
         self.assertEqual(run.call_count, 1)
