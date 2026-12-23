@@ -1,6 +1,6 @@
 ---
 name: fetchwright
-description: "Read a public page the agent's own fetch tools cannot reach (Reddit threads, 403s, block pages, JavaScript walls) through Gemini's URL context tool: a stdlib CLI returns the title and text, a thread's post and comments, or a YouTube transcript with timestamp links ('turn this tutorial into steps'). Needs GEMINI_API_KEY (fetchwright-setup). Use when WebFetch or curl was refused on a public page, or on 'read this reddit thread', 'get the comments from this thread', 'fetch this through gemini', 'refresh fetchwright'. Not for login or paywalled pages, Google Docs, private or localhost URLs, or web search."
+description: "Read a public page the agent's own fetch tools cannot reach (Reddit threads, 403s, block pages, JavaScript walls) through Gemini's URL context tool: a stdlib CLI returns the title and text, a thread's post and comments, or a YouTube transcript with timestamp links ('turn this tutorial into steps'). Needs GEMINI_API_KEY (fetchwright-setup). Also reads the JSON hidden in a page's HTML (barcode, SKU, price end date, an 'empty' app page). Use when WebFetch or curl was refused on a public page or its text lacks the fact, or on 'read this reddit thread', 'get the comments from this thread', 'fetch this through gemini', 'refresh fetchwright'. Not for login or paywalled pages, Google Docs, private or localhost URLs, or web search."
 metadata:
   version: "0.2.3"
 ---
@@ -17,7 +17,9 @@ Read [evergreen.json](evergreen.json). If `contradiction` is set or today is on 
 
 ## Step 1: try the ordinary route first
 
-Use the agent's own fetch tool (WebFetch, curl, a feed) first. It is free and sends nothing to a third party. Reach for fetchwright when that was refused (403, a block or login wall on a public page, an empty JavaScript shell), or for a Reddit thread, which refuses plain clients.
+Use the agent's own fetch tool (WebFetch, curl, a feed) first. It is free and sends nothing to a third party. Did the page come back without the fact in its text, or as an empty JavaScript shell? Read the JSON in its HTML before a browser or Gemini (one plain GET, no key): `python "<this folder>/scripts/pagedata.py" URL --find "gtin sand variant"` prints the best-matching entries, and without `--find` a list of the data blocks. It can hold values the page never shows, stale ones included: say the value came from the page's data. A plan or feature table read as text loses its tick and cross icons: check it on a screenshot. What each route sees: [references/route.md](references/route.md#what-a-text-fetch-drops).
+
+Reach for Gemini when the ordinary fetch was refused (403, a block or login wall on a public page, an empty JavaScript shell with no data in it), or for a Reddit thread, which refuses plain clients.
 
 Never use fetchwright for a page behind a login, a paywall, a private network or localhost or Google Workspace files: URL context cannot read them. A YouTube video is not a page: use `scripts/yt.py` (below). Discord channels are behind a login too: read them through the user's own invited bot with everscout's `scripts/es_discord.py` (everscout `kb/discord.md`), never through fetchwright or a user token. It reads one URL at a time and never searches; find URLs some other way.
 

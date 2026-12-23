@@ -36,6 +36,14 @@ Seen on 2026-10-15: `success` and `error`. Documented: success, error, paywall, 
 
 Six Reddit threads were compared with two independent copies (an archive and Reddit's feeds). Six of six titles and bodies were right. Comments returned: 20 of 21, 47 of 51, 12 of 13, 151 of 185, 62 of 174 and 89 of 251. No comment was shown to be invented. Deleted comments came back as placeholders, not their old text, and a deleted post came back empty. Usernames came back as comment text 20 times in 381 comments. Each thread cost 3,000 to 15,000 page tokens plus 600 to 10,000 output tokens. Asking for a whole Wikipedia article word for word was blocked as recitation; the digest read every section.
 
+## What a text fetch drops
+
+A converter from HTML to text fails silently: the words arrive, the fact does not. On MDBench v2 (1,000 pages, December 2026, [github.com/expandai/mdbench](https://github.com/expandai/mdbench); its maker sells one of the tools tested), text fetch APIs answered 3 to 6 % of the questions whose answer sits only in the page's JSON: use `pagedata.py`. Firecrawl answered 17 % of those that hang on an unlabelled tick or cross icon. Where the chart or table is an image, every fetch API stayed under 6 %. Use a screenshot for both. How far to trust `pagedata.py`, on that benchmark's public pages with the question itself as `--find`, one plain GET each on 2026-12-22:
+
+- Trustworthy: finding a fact in the first HTML response. Hidden-JSON pages: page text 1 of 12, pagedata 5 of 12; an independent check on fresh pages got 2, then 15 of 37. Nearly all the misses had no answer in the HTML at all.
+- Hint only: that the value is current (sites leave old dates and prices there), and that nothing secret is shown. Withholding credentials is by name and best effort: a secret under an ordinary name, as a plain number, or in a list beside its name is printed.
+- Cannot judge: pages that load their data later (charts 0 of 17), icons, images, `window.X = {...}` state (reading it would have found one more answer, on an icon page). No match is not proof the page lacks the fact.
+
 ## The terms, as of 2026-10-15
 
 - The Gemini API Additional Terms (effective 2026-03-23) restrict "Grounded Results", answers made with Grounding with Google Search: no caching, analysis or mixing by others. They forbid using that search "to identify destination pages for crawling or scraping". No clause names URL context, and the URL context docs list technical limits only. Whether its output counts as a grounded result is not stated anywhere.

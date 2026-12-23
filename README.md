@@ -22,6 +22,7 @@ python skills/fetchwright/scripts/fetchwright.py read URL --max-comments 30
 - `check`: is a key set, and where it was found (never the key itself), then one tiny request per model to show which answer. `--no-call` sends nothing.
 - `read`: a Reddit or Hacker News thread comes back as its title, post and comments, copied word for word, with the poster's replies marked `[OP]`. Any other page comes back as a faithful section-by-section account (`style: digest`), because Gemini blocks long word-for-word copies as recitation. `--verbatim` asks for the exact text and falls back to a digest when blocked; `--thread` and `--page` override the guess. Output stops at 25,000 characters unless `--out` is given.
 - Models: `gemini-3.8-flash` first, then `gemini-3.5-flash-lite` when the first is overloaded (5xx or a dropped connection) or gone (404). `--models` or `FETCHWRIGHT_MODELS` sets the list.
+- `pagedata.py`: no key and no Gemini. One plain GET reads the JSON a page carries in its HTML (product data, app state) that text fetchers drop, such as a barcode, a variant's SKU or a price's end date. `python skills/fetchwright/scripts/pagedata.py URL --find "gtin sand variant"` prints the entries that match best; without `--find`, the list of data blocks. Likely credentials (token, password, cookie, API key) are withheld by name, as a best effort: a secret under an ordinary name is not recognised.
 - Exit codes: 0 all read, 1 a page not read, 2 bad arguments, 3 rate limited (the run stops), 4 no key, a refused key or an empty prepaid balance, 5 every model unavailable.
 
 ## What the CLI enforces
@@ -44,7 +45,7 @@ What the terms say, as read on 2026-10-15, and what is untested:
 - The site's side is untested. For Reddit, Google reads its own copy and hands back its reading of the page. No clause was found that forbids this, and none that permits it. This README does not call the route legal.
 - On the free tier, Google may use what fetchwright sends and receives to improve its products, and human reviewers may read it. fetchwright sends a public URL and an instruction, and receives the page's text. Do not send anything private through it. On a paid project, prompts are not used that way.
 - Gemini API users must be 18 or older. Tools that serve users in the EEA, Switzerland or the UK may use only paid Gemini services.
-- fetchwright itself sends nothing anywhere except to Google's Gemini API, with your key, for the URLs you name. It keeps no logs. `--save-raw DIR` writes raw responses only when asked; they hold page text, so keep them out of repositories.
+- `fetchwright.py` sends nothing anywhere except to Google's Gemini API, with your key, for the URLs you name. `pagedata.py` sends one ordinary request to the site itself and nothing to Google. It keeps no logs. `--save-raw DIR` writes raw responses only when asked; they hold page text, so keep them out of repositories.
 
 ## Install
 
