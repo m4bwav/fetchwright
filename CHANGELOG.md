@@ -5,7 +5,7 @@ Plugin versions, newest first. Skill-level changes are in each skill's `CHANGELO
 ## 0.4.1 · 2026-12-23
 
 - `fetchwright.py --version`, its JSON record and its User-Agent say the plugin's version again. They had stayed at 0.2.3 since 2026-12-05. A test now compares all seven places that carry the version.
-- `yt.py --help` says what `read` and `clip` do and what each option takes.
+- `yt.py --help` says what `read` and `clip` do and what each option takes. The four options of `fetchwright.py` that had no text have one.
 
 ## 0.4.0 · 2026-12-23
 
