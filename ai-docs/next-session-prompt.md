@@ -1,6 +1,6 @@
 # Next session: fetchwright after 0.2.0 (evals, 0.2.1)
 
-Written 2026-10-15 (night), updated 2026-10-16 after the 0.2.0 release. Run from `D:\m4bwa\Claude\Projects\Ai`. The repository is `Ai\fetchwright` (public, m4bwav/fetchwright, branch main). everscout is `Ai\everscout`; its main clone holds another session's uncommitted edits, so work there in a worktree off origin/main (`Ai\everscout-wt-urlctx` exists).
+Written 2026-10-15 (night), updated 2026-10-16 after the 0.2.0 release. Run from the folder that holds this clone. The repository is `Ai\fetchwright` (public, m4bwav/fetchwright, branch main). everscout is `Ai\everscout`; its main clone holds another session's uncommitted edits, so work there in a worktree off origin/main (`Ai\everscout-wt-urlctx` exists).
 
 ## Where things stand
 
