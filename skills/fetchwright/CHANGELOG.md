@@ -4,6 +4,11 @@ Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with
 
 Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (IDs or "user request"), `files:` (file and section), and a sentence on what changed. Cite section headings, not line numbers.
 
+### C-20261222-1 · 2026-12-22 · `pagedata.py`: read the JSON in a page's HTML before Gemini (0.4.0)
+- because: R-20261222-1, T-20261222-1
+- files: scripts/pagedata.py (new); SKILL.md (description, Step 1); references/route.md (What a text fetch drops); tests/test_pagedata.py (new); version fields
+- Text fetchers drop this data, so a fact on the page looked missing and the next step was a browser or a Gemini request. The skill versions follow the plugin's from here on.
+
 ### C-20261205-1 · 2026-12-05 · 0.2.3: description cut from 901 to 608 characters
 - because: user request (token budget clean-up; the description is loaded in every session)
 - files: SKILL.md (frontmatter description, metadata.version), evergreen.json (version)
