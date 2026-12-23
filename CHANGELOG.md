@@ -2,6 +2,10 @@
 
 Plugin versions, newest first. Skill-level changes are in each skill's `CHANGELOG.md`; the session log is `ai-docs/log.md`.
 
+## 0.4.0 · 2026-12-23
+
+- New `pagedata.py`: reads the JSON a page carries in its HTML (JSON-LD, other JSON scripts, the Next.js stream) with one plain GET and no key. Text fetchers drop this data, so a barcode, a variant's SKU or a price's end date looks missing. `--find "gtin sand variant"` prints the entries that match best. Likely credentials are withheld by name, as a best effort. The skill tries it before Gemini when a fact is missing from the fetched text.
+
 ## 0.3.2 · 2026-12-05
 
 - The size budget counts only what an agent reads. The installed-folder KB row is now "readable markdown in skills/, KB" (.md and .txt under skills/, evals and fixtures excluded; green 100, yellow 175, 65 KB today). Raw installed size, tracked repository size and the largest file under skills/, and fetchwright.py lines are info rows: printed, never yellow, red only past an accident ceiling (installed 5 MB, repository 20 MB, any file under skills/ 1 MB). No skill content changed.
