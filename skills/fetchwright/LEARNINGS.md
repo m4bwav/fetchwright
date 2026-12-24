@@ -70,3 +70,11 @@ Write an entry the moment a real signal happens: a user correction, the same err
 - Evidence: the same pages by curl and in Chrome, 2026-12-14
 - Scope: skill
 - Status: active · helpful 0 · harmful 0 · last_confirmed 2026-12-14
+
+### L-008 · 2026-12-24 · `robots-before-rendering`: read robots.txt before opening an empty shell in a browser
+- Trigger: a text fetch of a shop page returned only its title, so the agent rendered it with a local headless Chrome (`--headless=new --dump-dom`) and got the full text. The site's robots file, read afterwards, disallows that path and one more it had rendered, for Claude's agents by name.
+- Hypothesis: a page that is merely empty looks like a technical problem, so the permission question of L-007 `browser-site-use-chrome-not-curl` was never asked.
+- Rule: an empty shell is no permission. Get `/robots.txt` first (one plain GET) and look up the exact path for Claude's agents. Allowed: `pagedata.py`, then a browser; with no browser tool connected, `chrome --headless=new --user-data-dir=<new folder> --virtual-time-budget=15000 --dump-dom URL` prints the rendered page. Disallowed: do not render it; use another source or ask the user to paste the page.
+- Evidence: three pages rendered, 17,000 to 27,000 characters each against a 64-character fetch, 2026-12-24; two of them disallowed
+- Scope: skill
+- Status: active · helpful 0 · harmful 0 · last_confirmed 2026-12-24
