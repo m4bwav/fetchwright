@@ -38,6 +38,8 @@ Six Reddit threads were compared with two independent copies (an archive and Red
 
 ## What a text fetch drops
 
+Before rendering an empty page in a browser, read the site's robots.txt for that path; a disallowed page is not fetched by another route (L-008 `robots-before-rendering`, with the headless Chrome command for allowed ones).
+
 A converter from HTML to text fails silently: the words arrive, the fact does not. On MDBench v2 (1,000 pages, December 2026, [github.com/expandai/mdbench](https://github.com/expandai/mdbench); its maker sells one of the tools tested), text fetch APIs answered 3 to 6 % of the questions whose answer sits only in the page's JSON: use `pagedata.py`. Firecrawl answered 17 % of those that hang on an unlabelled tick or cross icon. Where the chart or table is an image, every fetch API stayed under 6 %. Use a screenshot for both. How far to trust `pagedata.py`, on that benchmark's public pages with the question itself as `--find`, one plain GET each on 2026-12-22:
 
 - Trustworthy: finding a fact in the first HTML response. Hidden-JSON pages: page text 1 of 12, pagedata 5 of 12; an independent check on fresh pages got 2, then 15 of 37. Nearly all the misses had no answer in the HTML at all.
