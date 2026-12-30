@@ -59,6 +59,8 @@ claude plugin marketplace add ./fetchwright
 claude plugin install fetchwright@fetchwright
 ```
 
+Google Antigravity: `agy plugin install https://github.com/m4bwav/fetchwright`.
+
 The [wiki](https://github.com/m4bwav/fetchwright/wiki) has every command with its output, the JSON record, recipes and an FAQ.
 
 Other agents that read Agent Skills (`SKILL.md`): link or copy the two folders under `skills/` into the agent's skills folder. The CLI alone needs only Python and a key: `python skills/fetchwright/scripts/fetchwright.py --help`. The `fetchwright-setup` skill walks through getting the key.
