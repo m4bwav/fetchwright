@@ -2,6 +2,10 @@
 
 Plugin versions, newest first. Skill-level changes are in each skill's `CHANGELOG.md`; the session log is `ai-docs/log.md`.
 
+## 0.4.2 · 2026-12-30
+
+- The reference now says what a "main content" filter loses. On 19 pages, crawl4ai's filter (https://github.com/unclecode/crawl4ai) kept 80 of 97 facts with its default settings and 53 with the settings its docs show; most facts lost at the defaults went with two tags, `aside` and `form`. When a fact is missing from filtered text, fetch the page unfiltered before you say the page lacks it.
+
 ## 0.4.1 · 2026-12-23
 
 - `fetchwright.py --version`, its JSON record and its User-Agent say the plugin's version again. They had stayed at 0.2.3 since 2026-12-05. A test now compares all seven places that carry the version.

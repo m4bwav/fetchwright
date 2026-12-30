@@ -4,6 +4,11 @@ Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with
 
 Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (IDs or "user request"), `files:` (file and section), and a sentence on what changed. Cite section headings, not line numbers.
 
+### C-20261230-1 · 2026-12-30 · What a "main content" filter loses (0.4.2)
+- because: R-20261230-1
+- files: references/route.md (What a text fetch drops), RESEARCH.md
+- A fact that is missing from filtered page text may still be on the page. The reference now says how often that happened on 19 pages with crawl4ai's filter (https://github.com/unclecode/crawl4ai), which tags caused most of it, and to fetch the page unfiltered before calling a fact missing.
+
 ### C-20261223-1 · 2026-12-23 · The scripts say the plugin's version; `yt.py` explains its commands (0.4.1)
 - because: `fetchwright.py --version` still printed 0.2.3 in release 0.4.0, and `yt.py --help` named its two commands without a word about them.
 - files: scripts/fetchwright.py (VERSION), scripts/yt.py (main), tests/test_versions.py (new), .github/workflows/tests.yml (runs every test file; two were left out), version fields
