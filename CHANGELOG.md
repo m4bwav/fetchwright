@@ -5,6 +5,8 @@ Plugin versions, newest first. Skill-level changes are in each skill's `CHANGELO
 ## 0.4.2 · 2026-12-30
 
 - The reference now says what a "main content" filter loses. On 19 pages, crawl4ai's filter (https://github.com/unclecode/crawl4ai) kept 80 of 97 facts with its default settings and 53 with the settings its docs show; most facts lost at the defaults went with two tags, `aside` and `form`. When a fact is missing from filtered text, fetch the page unfiltered before you say the page lacks it.
+- Before an empty page is rendered in a browser, its path is looked up in the site's robots.txt; a disallowed page is not fetched by another route.
+- The README tells how to install the plugin in Google Antigravity.
 
 ## 0.4.1 · 2026-12-23
 
