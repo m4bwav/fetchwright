@@ -4,11 +4,15 @@
 
 An agent plugin for reading public web pages that refuse scripts. A Reddit thread answers a plain HTTP client with a block page, and some sites want a browser. fetchwright hands the URL to Gemini's URL context tool. Google reads the page from its own index or with a live fetch, and the model gives the page back as JSON. A small command-line tool checks that Google retrieved the page, drops what a note should not keep, and prints the result for the agent.
 
-Two skills and one standard-library Python script:
+Two skills and three standard-library Python scripts:
 
 - `fetchwright`: when to use the route, how to read a page or a thread, and how to read the result.
 - `fetchwright-setup`: getting a Gemini API key without pasting it anywhere, and what the free and paid tiers mean for cost, limits and privacy.
-- `skills/fetchwright/scripts/fetchwright.py`: the CLI. [Python 3.10 or newer](https://github.com/m4bwav/fetchwright/wiki/Install-Python) on Windows, macOS or Linux; nothing to install.
+- `skills/fetchwright/scripts/fetchwright.py`: reads a page or a thread through Gemini. Needs a key.
+- `skills/fetchwright/scripts/pagedata.py`: reads the JSON a page carries in its HTML. No key, no Gemini.
+- `skills/fetchwright/scripts/yt.py`: a YouTube video as text with time links, or an answer about a short span of it.
+
+They need [Python 3.10 or newer](https://github.com/m4bwav/fetchwright/wiki/Install-Python) on Windows, macOS or Linux, and no packages. `yt.py read` also needs [yt-dlp](https://github.com/yt-dlp/yt-dlp), or `uv` to fetch it.
 
 ## Commands
 
@@ -23,7 +27,8 @@ python skills/fetchwright/scripts/fetchwright.py read URL --max-comments 30
 - `read`: a Reddit or Hacker News thread comes back as its title, post and comments, copied word for word, with the poster's replies marked `[OP]`. Any other page comes back as a faithful section-by-section account (`style: digest`), because Gemini blocks long word-for-word copies as recitation. `--verbatim` asks for the exact text and falls back to a digest when blocked; `--thread` and `--page` override the guess. Output stops at 25,000 characters unless `--out` is given.
 - Models: `gemini-3.8-flash` first, then `gemini-3.5-flash-lite` when the first is overloaded (5xx or a dropped connection) or gone (404). `--models` or `FETCHWRIGHT_MODELS` sets the list.
 - `pagedata.py`: no key and no Gemini. One plain GET reads the JSON a page carries in its HTML (product data, app state) that text fetchers drop, such as a barcode, a variant's SKU or a price's end date. `python skills/fetchwright/scripts/pagedata.py URL --find "gtin sand variant"` prints the entries that match best; without `--find`, the list of data blocks. Likely credentials (token, password, cookie, API key) are withheld by name, as a best effort: a secret under an ordinary name is not recognised.
-- Exit codes: 0 all read, 1 a page not read, 2 bad arguments, 3 rate limited (the run stops), 4 no key, a refused key or an empty prepaid balance, 5 every model unavailable.
+- `yt.py read VIDEO --route ytdlp` prints the title, the links in the description, the chapters and the transcript, with a time link on every paragraph; `VIDEO` is a link or the 11-character id. Captions come through yt-dlp, and you opt in to that with the option or with `FETCHWRIGHT_YT_ROUTE=ytdlp`, because YouTube's terms do not allow automated downloads. `yt.py clip VIDEO 3:10-5:00 "which settings does the screen show?"` asks Gemini about a span of up to two minutes; it sees the picture and hears the speech, and needs the key. Examples: [YouTube videos](https://github.com/m4bwav/fetchwright/wiki/YouTube-Videos).
+- Exit codes of `fetchwright.py`: 0 all read, 1 a page not read, 2 bad arguments, 3 rate limited (the run stops), 4 no key, a refused key or an empty prepaid balance, 5 every model unavailable.
 
 ## What the CLI enforces
 
@@ -45,7 +50,7 @@ What the terms say, as read on 2026-10-15, and what is untested:
 - The site's side is untested. For Reddit, Google reads its own copy and hands back its reading of the page. No clause was found that forbids this, and none that permits it. This README does not call the route legal.
 - On the free tier, Google may use what fetchwright sends and receives to improve its products, and human reviewers may read it. fetchwright sends a public URL and an instruction, and receives the page's text. Do not send anything private through it. On a paid project, prompts are not used that way.
 - Gemini API users must be 18 or older. Tools that serve users in the EEA, Switzerland or the UK may use only paid Gemini services.
-- `fetchwright.py` sends nothing anywhere except to Google's Gemini API, with your key, for the URLs you name. `pagedata.py` sends one ordinary request to the site itself and nothing to Google. It keeps no logs. `--save-raw DIR` writes raw responses only when asked; they hold page text, so keep them out of repositories.
+- `fetchwright.py` sends nothing anywhere except to Google's Gemini API, with your key, for the URLs you name. `pagedata.py` sends one ordinary request to the site itself and nothing to Google. `yt.py read` contacts YouTube through yt-dlp, and `yt.py clip` sends the video's address and your question to the Gemini API. None of them keeps a log. `--save-raw DIR` writes raw responses only when asked; they hold page text, so keep them out of repositories.
 
 ## Install
 
@@ -84,15 +89,15 @@ The wiki's [Works with](https://github.com/m4bwav/fetchwright/wiki/Works-with) p
 
 fetchwright should stay small enough that nobody thinks twice about installing it. `scripts/budget.py` measures each row, and CI fails at red.
 
-| measure | green up to | yellow up to | now (0.2.0) |
+| measure | green up to | yellow up to | now (0.4.2) |
 |---|---:|---:|---:|
-| longest skill description, characters (loaded in every session) | 1,000 | 1,300 | 873 |
-| both descriptions, characters | 1,800 | 2,400 | 1,734 |
-| largest SKILL.md, tokens | 2,500 | 3,500 | 1,590 |
-| largest reference file, tokens | 2,000 | 3,000 | 1,292 |
-| fetchwright.py, lines | 600 | 900 | 510 |
-| installed skills folder, KB | 150 | 400 | 92 |
-| tracked repository, KB | 1,024 | 3,072 | 523 |
+| longest skill description, characters (loaded in every session) | 1,000 | 1,300 | 732 |
+| both descriptions, characters | 1,800 | 2,400 | 1,348 |
+| largest SKILL.md, tokens (loaded on every use) | 2,500 | 3,500 | 2,041 |
+| largest reference file, tokens (loaded on demand) | 2,000 | 3,000 | 1,685 |
+| readable Markdown under `skills/`, KB | 100 | 175 | 76 |
+
+The sizes of the folder, the repository and the scripts are printed for information: they are run or stored, and no agent reads them.
 
 ## Evergreen
 
