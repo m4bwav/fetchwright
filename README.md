@@ -89,15 +89,15 @@ The wiki's [Works with](https://github.com/m4bwav/fetchwright/wiki/Works-with) p
 
 fetchwright should stay small enough that nobody thinks twice about installing it. `scripts/budget.py` measures each row, and CI fails at red.
 
-| measure | green up to | yellow up to | now (0.4.2) |
+| measure | green up to | yellow up to | now (0.2.0) |
 |---|---:|---:|---:|
-| longest skill description, characters (loaded in every session) | 1,000 | 1,300 | 732 |
-| both descriptions, characters | 1,800 | 2,400 | 1,348 |
-| largest SKILL.md, tokens (loaded on every use) | 2,500 | 3,500 | 2,041 |
-| largest reference file, tokens (loaded on demand) | 2,000 | 3,000 | 1,685 |
-| readable Markdown under `skills/`, KB | 100 | 175 | 76 |
-
-The sizes of the folder, the repository and the scripts are printed for information: they are run or stored, and no agent reads them.
+| longest skill description, characters (loaded in every session) | 1,000 | 1,300 | 873 |
+| both descriptions, characters | 1,800 | 2,400 | 1,734 |
+| largest SKILL.md, tokens | 2,500 | 3,500 | 1,590 |
+| largest reference file, tokens | 2,000 | 3,000 | 1,292 |
+| fetchwright.py, lines | 600 | 900 | 510 |
+| installed skills folder, KB | 150 | 400 | 92 |
+| tracked repository, KB | 1,024 | 3,072 | 523 |
 
 ## Evergreen
 
